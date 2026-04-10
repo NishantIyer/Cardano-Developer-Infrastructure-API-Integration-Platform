@@ -1,0 +1,11 @@
+{
+  "model": "api_recipe",
+  "fields": [
+    "slug",
+    "title",
+    "goal",
+    "request_examples",
+    "response_examples",
+    "language_snippets"
+  ]
+}
