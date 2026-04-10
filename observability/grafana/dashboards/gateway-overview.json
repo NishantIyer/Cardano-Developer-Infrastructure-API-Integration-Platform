@@ -1,0 +1,8 @@
+{
+  "title": "Gateway Overview (Phase 4 Scaffold)",
+  "panels": [
+    {"title": "Request Rate", "type": "timeseries"},
+    {"title": "P95 Latency", "type": "timeseries"},
+    {"title": "Rate Limit Blocks", "type": "stat"}
+  ]
+}

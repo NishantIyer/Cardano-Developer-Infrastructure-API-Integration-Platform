@@ -1,0 +1,4 @@
+provider,region,topology,p95_latency_ms,monthly_cost_usd,notes
+aws,us-east-1,relay+indexer+api,185,4200,phase5-placeholder
+gcp,us-central1,relay+indexer+api,201,3980,phase5-placeholder
+azure,eastus,relay+indexer+api,214,4095,phase5-placeholder
