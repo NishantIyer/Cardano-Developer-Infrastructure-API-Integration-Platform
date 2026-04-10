@@ -1,0 +1,11 @@
+{
+  "model": "documentation_page",
+  "fields": [
+    "slug",
+    "title",
+    "summary",
+    "content_markdown",
+    "tags",
+    "last_reviewed_at"
+  ]
+}
