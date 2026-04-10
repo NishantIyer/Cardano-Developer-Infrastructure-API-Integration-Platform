@@ -1,8 +1,36 @@
-export function widget05Config() {
+const defaultData05 = {
+  id: 'widget-05',
+  title: 'Portal Widget 05',
+  description: 'Expanded widget scaffold with model and validator.',
+  enabled: false,
+  tags: ['phase5', 'experiment', 'widget-05'],
+  metrics: {
+    p50: 105,
+    p95: 185,
+    errorRate: 0.01,
+  },
+}
+
+export function widget05Config(overrides = {}) {
+  return { ...defaultData05, ...overrides }
+}
+
+export function widget05Validate(config) {
+  const issues = []
+  if (!config.id) issues.push('id is required')
+  if (!config.title) issues.push('title is required')
+  if (!config.metrics) issues.push('metrics are required')
+  if (typeof config.enabled !== 'boolean') issues.push('enabled must be a boolean')
+  return { valid: issues.length === 0, issues }
+}
+
+export function widget05RenderModel(config = defaultData05) {
+  const validation = widget05Validate(config)
   return {
-    id: 'widget-05',
-    title: 'Portal Widget 05',
-    description: 'Auto-generated portal experiment widget config.',
-    enabled: false,
+    header: `${config.title}${config.enabled ? ' (enabled)' : ' (disabled)'}`,
+    description: config.description,
+    tags: config.tags,
+    metrics: config.metrics,
+    validation,
   }
 }

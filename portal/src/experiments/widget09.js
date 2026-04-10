@@ -1,8 +1,36 @@
-export function widget09Config() {
+const defaultData09 = {
+  id: 'widget-09',
+  title: 'Portal Widget 09',
+  description: 'Expanded widget scaffold with model and validator.',
+  enabled: false,
+  tags: ['phase5', 'experiment', 'widget-09'],
+  metrics: {
+    p50: 109,
+    p95: 189,
+    errorRate: 0.01,
+  },
+}
+
+export function widget09Config(overrides = {}) {
+  return { ...defaultData09, ...overrides }
+}
+
+export function widget09Validate(config) {
+  const issues = []
+  if (!config.id) issues.push('id is required')
+  if (!config.title) issues.push('title is required')
+  if (!config.metrics) issues.push('metrics are required')
+  if (typeof config.enabled !== 'boolean') issues.push('enabled must be a boolean')
+  return { valid: issues.length === 0, issues }
+}
+
+export function widget09RenderModel(config = defaultData09) {
+  const validation = widget09Validate(config)
   return {
-    id: 'widget-09',
-    title: 'Portal Widget 09',
-    description: 'Auto-generated portal experiment widget config.',
-    enabled: false,
+    header: `${config.title}${config.enabled ? ' (enabled)' : ' (disabled)'}`,
+    description: config.description,
+    tags: config.tags,
+    metrics: config.metrics,
+    validation,
   }
 }
