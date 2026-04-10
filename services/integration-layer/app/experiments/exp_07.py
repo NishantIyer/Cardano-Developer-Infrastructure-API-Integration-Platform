@@ -41,3 +41,24 @@ def evaluate(samples: list[float]) -> dict:
             'tail': metrics[-5:] if metrics else [],
         },
     }
+
+
+def classify(metrics: list[float], threshold: float) -> dict[str, list[float]]:
+    return {
+        'low': [value for value in metrics if value < threshold * 0.8],
+        'normal': [value for value in metrics if threshold * 0.8 <= value <= threshold * 1.2],
+        'high': [value for value in metrics if value > threshold * 1.2],
+    }
+
+
+def evaluate_with_classification(samples: list[float]) -> dict:
+    base = evaluate(samples)
+    metrics = build_metrics(samples)
+    threshold = float(base['threshold'])
+    buckets = classify(metrics, threshold)
+    base['buckets'] = {
+        'low': len(buckets['low']),
+        'normal': len(buckets['normal']),
+        'high': len(buckets['high']),
+    }
+    return base

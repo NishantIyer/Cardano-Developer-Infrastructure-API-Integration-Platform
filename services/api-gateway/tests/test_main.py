@@ -36,3 +36,9 @@ def test_experiment_index() -> None:
     response = client.get('/internal/experiments')
     assert response.status_code == 200
     assert len(response.json()['experiments']) == 12
+
+
+def test_internal_analytics() -> None:
+    response = client.get('/internal/analytics')
+    assert response.status_code == 200
+    assert 'metrics' in response.json()

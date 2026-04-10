@@ -54,3 +54,33 @@ def run(sample_size: int = 100) -> dict:
         },
     })
     return summary
+
+
+def build_histogram(values: list[float], bucket_size: float = 5.0) -> dict[str, int]:
+    histogram: dict[str, int] = {}
+    for value in values:
+        low = int(value // bucket_size) * bucket_size
+        high = low + bucket_size
+        key = f"{low:.1f}-{high:.1f}"
+        histogram[key] = histogram.get(key, 0) + 1
+    return histogram
+
+
+def compare_to_baseline(summary: dict, baseline_ms: float) -> dict:
+    avg = float(summary.get('avg', 0.0))
+    delta = avg - baseline_ms
+    ratio = (avg / baseline_ms) if baseline_ms else 0.0
+    return {
+        'baseline_ms': baseline_ms,
+        'avg_delta_ms': delta,
+        'avg_ratio': ratio,
+        'status': 'improved' if delta < 0 else 'regressed',
+    }
+
+
+def run_with_diagnostics(sample_size: int = 100) -> dict:
+    values = _generate_series(sample_size)
+    summary = describe(values)
+    summary['histogram'] = build_histogram(values)
+    summary['baseline_comparison'] = compare_to_baseline(summary, baseline_ms=summary.get('avg', 0.0) + 1)
+    return summary

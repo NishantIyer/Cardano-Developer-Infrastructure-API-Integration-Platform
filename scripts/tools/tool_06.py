@@ -54,3 +54,21 @@ def to_json(payload: dict | None = None) -> str:
 
 if __name__ == '__main__':
     print(to_json({'seed': 6, 'mode': 'auto'}))
+
+
+def summarize_numbers(values: list[float]) -> dict:
+    if not values:
+        return {'count': 0, 'min': 0.0, 'max': 0.0, 'avg': 0.0}
+    return {
+        'count': len(values),
+        'min': min(values),
+        'max': max(values),
+        'avg': sum(values) / len(values),
+    }
+
+
+def dry_run() -> dict:
+    payload = {'seed': 1, 'mode': 'dry-run', 'values': [1.0, 2.0, 3.0]}
+    result = execute(payload)
+    result['numeric_summary'] = summarize_numbers(payload['values'])
+    return result

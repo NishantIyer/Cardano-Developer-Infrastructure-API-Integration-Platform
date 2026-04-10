@@ -34,3 +34,27 @@ export function widget09RenderModel(config = defaultData09) {
     validation,
   }
 }
+
+
+export function widgetMetricsSummary(metrics) {
+  const p50 = Number(metrics?.p50 ?? 0)
+  const p95 = Number(metrics?.p95 ?? 0)
+  const errorRate = Number(metrics?.errorRate ?? 0)
+  return {
+    p50,
+    p95,
+    errorRate,
+    spread: p95 - p50,
+    health: errorRate < 0.02 ? 'healthy' : 'warning',
+  }
+}
+
+export function widgetDescribe(config = defaultData09) {
+  const model = widget09RenderModel(config)
+  return {
+    id: config.id,
+    title: config.title,
+    validation: model.validation,
+    metrics: widgetMetricsSummary(config.metrics),
+  }
+}

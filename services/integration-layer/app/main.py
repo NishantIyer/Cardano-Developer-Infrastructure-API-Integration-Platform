@@ -93,3 +93,22 @@ async def experiment_index() -> dict:
         'phase': '5',
         'experiments': [f'integration-exp-{idx:02d}' for idx in range(1, 13)],
     }
+
+
+
+def _provider_summary() -> dict:
+    plan = failover_planner.plan()
+    return {
+        'primary': plan.get('primary'),
+        'fallback_count': len(plan.get('fallbacks', [])),
+        'health_entries': len(plan.get('health', [])),
+    }
+
+
+@app.get('/internal/provider-diagnostics')
+async def provider_diagnostics() -> dict:
+    return {
+        'phase': '5',
+        'provider_summary': _provider_summary(),
+        'research': phase5_research_summary(),
+    }

@@ -159,3 +159,35 @@ async def experiment_index() -> dict:
         'phase': '5',
         'experiments': [f'gateway-exp-{idx:02d}' for idx in range(1, 13)],
     }
+
+
+
+def _cache_statistics() -> dict:
+    return {
+        'entries': len(getattr(cache_backend, '_store', {})),
+        'ttl_seconds': CACHE_TTL_SECONDS,
+    }
+
+
+def _rate_limit_statistics() -> dict:
+    active_clients = len(_requests)
+    total_buckets = sum(len(bucket) for bucket in _requests.values())
+    return {
+        'active_clients': active_clients,
+        'total_bucket_entries': total_buckets,
+        'limit_per_minute': RATE_LIMIT_PER_MINUTE,
+    }
+
+
+@app.get('/internal/analytics')
+async def analytics_snapshot() -> dict:
+    return {
+        'phase': '5',
+        'metrics': {
+            'request_count': metrics.request_count,
+            'cache_hits': metrics.cache_hits,
+            'rate_limit_blocks': metrics.rate_limit_blocks,
+        },
+        'cache': _cache_statistics(),
+        'rate_limit': _rate_limit_statistics(),
+    }
