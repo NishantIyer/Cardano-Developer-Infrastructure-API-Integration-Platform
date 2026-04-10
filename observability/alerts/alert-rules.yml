@@ -1,0 +1,17 @@
+groups:
+  - name: cardano-platform-alerts
+    rules:
+      - alert: HighApiErrorRate
+        expr: api_error_rate > 0.05
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: API error rate exceeded threshold
+      - alert: ProviderFailoverEngaged
+        expr: provider_failover_engaged == 1
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: Integration layer failover is active

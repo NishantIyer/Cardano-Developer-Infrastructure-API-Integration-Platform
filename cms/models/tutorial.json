@@ -1,0 +1,11 @@
+{
+  "model": "tutorial",
+  "fields": [
+    "slug",
+    "title",
+    "difficulty",
+    "estimated_minutes",
+    "steps",
+    "related_api_endpoints"
+  ]
+}

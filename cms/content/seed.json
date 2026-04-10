@@ -1,0 +1,23 @@
+{
+  "documentation_page": [
+    {
+      "slug": "architecture-overview",
+      "title": "Architecture Overview",
+      "summary": "Layered architecture and module boundaries for the platform"
+    }
+  ],
+  "tutorial": [
+    {
+      "slug": "query-latest-block",
+      "title": "Query Latest Block",
+      "difficulty": "beginner"
+    }
+  ],
+  "api_recipe": [
+    {
+      "slug": "submit-transaction-blueprint",
+      "title": "Submit Transaction Blueprint",
+      "goal": "Understand the gateway-to-integration workflow contract"
+    }
+  ]
+}
