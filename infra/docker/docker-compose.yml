@@ -1,0 +1,18 @@
+services:
+  integration-layer:
+    build:
+      context: ../../services/integration-layer
+    ports:
+      - "8001:8000"
+
+  api-gateway:
+    build:
+      context: ../../services/api-gateway
+    environment:
+      INTEGRATION_BASE_URL: http://integration-layer:8000
+      RATE_LIMIT_PER_MINUTE: 120
+      CACHE_TTL_SECONDS: 10
+    depends_on:
+      - integration-layer
+    ports:
+      - "8080:8000"
